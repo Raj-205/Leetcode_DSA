@@ -10,22 +10,17 @@
  */
 class Solution {
 public:
-    ListNode* reverseList(ListNode* head) {
-        if(head && head->next == nullptr){
-            return head;
+    ListNode* ans(ListNode* head){
+        if(head== nullptr || head->next== nullptr){
+        return head;
         }
-       ListNode* temp = head;
-       stack<int> st;
-       while(temp!= nullptr){
-          st.push(temp->val);
-          temp =temp->next;
-       }
-       temp = head;
-       while(temp != nullptr){
-          temp->val = st.top();
-          st.pop();
-          temp= temp->next;
-       }
-       return head;
+        ListNode* newhead = ans(head->next);
+        ListNode* front =  head->next;
+        front->next = head;
+        head->next = nullptr;
+        return newhead;
+    }
+    ListNode* reverseList(ListNode* head) {
+       return (ans(head)); 
     }
 };
