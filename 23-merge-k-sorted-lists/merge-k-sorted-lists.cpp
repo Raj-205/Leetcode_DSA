@@ -10,23 +10,38 @@
  */
 class Solution {
 public:
+    ListNode *merge(ListNode *list1, ListNode *list2) {
+      if (list1 == nullptr && list2 == nullptr) {
+        return nullptr;
+      }
+      if (list1 == nullptr)
+        return list2;
+      if (list2 == nullptr)
+        return list1;
+      ListNode dummy(0);
+      ListNode* tail = &dummy;
+      while (list1 != nullptr && list2 != nullptr) {
+        if (list1->val <= list2->val) {
+          tail->next = list1;
+          list1 = list1->next;
+        } else {
+          tail->next = list2;
+          list2 = list2->next;
+        }
+        tail = tail->next;
+      }
+      if (list2 == nullptr)
+        tail->next = list1;
+      else
+        tail->next = list2;
+      return dummy.next;
+    }
     ListNode* mergeKLists(vector<ListNode*>& lists) {
-        vector<int>node;
-        for ( int i = 0 ; i< lists.size();i++){
-            ListNode* temp = lists[i];
-            while(temp!=nullptr){
-                node.push_back(temp->val);
-                temp = temp->next;
-                
-            }
+        if(lists.empty()) return nullptr;
+        ListNode* head = lists[0];
+        for (int i = 1; i < lists.size(); i++) {
+            head = merge(head, lists[i]);
         }
-        sort(node.begin(), node.end());
-        ListNode dummy(0);
-        ListNode* head = &dummy;
-        for (int val : node) {
-            head->next = new ListNode(val);
-            head = head->next;
-        }
-        return dummy.next;
+        return head;
     }
 };
